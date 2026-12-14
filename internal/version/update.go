@@ -24,7 +24,7 @@ import (
 // at link time:
 //
 //	-ldflags="-X agy-byom/internal/version.DefaultUpdateRepo=owner/repo"
-var DefaultUpdateRepo = "minhdevtry/agy-byom"
+var DefaultUpdateRepo = "truongtv22/agy-byom"
 
 // DefaultReleaseAPIURL is the GitHub REST endpoint for the latest release,
 // derived from DefaultUpdateRepo.
@@ -56,7 +56,7 @@ func ReleaseAPIURLForRepo(repo string) string {
 	if err != nil {
 		norm, err = NormalizeRepo(DefaultUpdateRepo)
 		if err != nil {
-			norm = "minhdevtry/agy-byom"
+			norm = "truongtv22/agy-byom"
 		}
 	}
 	return "https://api.github.com/repos/" + norm + "/releases/latest"

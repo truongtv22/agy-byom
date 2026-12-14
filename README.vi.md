@@ -94,13 +94,13 @@ Dùng model BYOM như `byom/gpt-6-luna` bên trong `/swarm` song song với các
 **Linux / macOS:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/truongtv22/agy-byom/main/get.sh | bash
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex
+irm https://raw.githubusercontent.com/truongtv22/agy-byom/main/get.ps1 | iex
 ```
 
 Trình cài đặt tải [binary release mới nhất](https://github.com/minhdevtry/agy-byom/releases/latest), đối chiếu mã băm SHA-256 với `SHA256SUMS.txt` (dừng lại khi lệch trừ khi đặt `AGY_BYOM_SKIP_CHECKSUM=1`), đăng ký dịch vụ nền chạy thuộc user (`systemd --user` trên Linux, `LaunchAgent` trên macOS, Startup trên Windows), cài plugin BYOM Studio và đồng bộ Antigravity App 2.0, IDE cùng CLI — không patch `Antigravity.app`, `app.asar` hay `language_server`, nên cập nhật gọn gàng như một gateway + plugin bên ngoài mà không cần build lại ứng dụng. Trên Windows, `get.ps1` dừng các tiến trình `agy-byom` đang chạy và dời binary bị khóa sang `agy-byom.exe.old` trước khi thay thế để nâng cấp trực tiếp thành công.
@@ -117,6 +117,22 @@ Trình cài đặt tải [binary release mới nhất](https://github.com/minhde
   - `--json`: xuất kết quả JSON cho tự động hóa
 - **BYOM Studio (`Advanced` → `Version & updates`):** bấm **Check now** hoặc **Update now** (dùng hộp thoại xác nhận ngay trong app, kèm tùy chọn **Force reinstall (`--force`)** trong *Advanced & build info*). Qua HTTP/Studio, cập nhật luôn dùng repo chính thức được biên dịch sẵn (mặc định `minhdevtry/agy-byom`, hoặc cờ build `UPDATE_REPO`) và từ chối mọi yêu cầu ghi đè repo.
 - **Cài đặt & tự làm mới plugin:** cấu hình `update.mode` (`notify` mặc định, hoặc `off`) và `update.checkIntervalHours` (mặc định `6`, phạm vi `1–168` giờ) trong Studio hoặc `config.json`, hoặc đặt `AGY_BYOM_NO_UPDATE_CHECK=1` để tắt hẳn kiểm tra. Các bản release cũng tự động làm mới plugin BYOM Studio đã cài khi `agy-byom serve` khởi động nếu lệch phiên bản, và `byom_status` mang theo object `update` đã cache (`currentVersion`, `latestVersion`, `updateAvailable`, `releaseUrl`) mà không bao giờ chặn khởi động. Bạn vẫn có thể chạy lại câu lệnh `get.sh` / `get.ps1` bất cứ lúc nào để nâng cấp.
+
+## Extension Antigravity trong VS Code (bản fork)
+
+Bản fork này (`truongtv22/agy-byom`) có thể đưa extension `google.google-antigravity` trong Visual Studio Code (bản thường và Insiders) đi qua gateway. Mặc định tắt:
+
+```bash
+agy-byom install --sync --vscode          # hoặc: agy-byom sync-antigravity --vscode
+agy-byom sync-antigravity --vscode=false  # tắt lại
+```
+
+Cờ được lưu trong config vault (`antigravity.vscodeExtension`) nên `agy-byom update` vẫn giữ nguyên. Hãy thoát hẳn VS Code (`Cmd+Q`) rồi mở lại, vì VS Code chỉ phân giải môi trường shell lúc khởi động.
+
+> [!WARNING]
+> VS Code dùng chung môi trường đã phân giải cho toàn bộ Extension Host, nên các extension khác cũng đọc được `CLOUD_CODE_URL`, `GOOGLE_GEMINI_BASE_URL`, `AICODE_ENDPOINT_URL`, `GEMINI_API_KEY` (`agy-byom-local`) và `SSL_CERT_FILE`. Terminal tích hợp được gỡ sạch các biến này, và các bản VS Code fork khác (Cursor, Windsurf) không bao giờ bị khớp. CLI `agy` không có cờ hay setting cho các giá trị này, nên môi trường là cách duy nhất.
+
+Bản fork tự theo upstream: một workflow chạy hằng ngày merge `minhdevtry/agy-byom` và với mỗi `vX.Y.Z` mới của upstream sẽ phát hành `vX.Y.Z+vscode.1`. Bản sửa riêng của fork ra dưới dạng `+vscode.2` trở đi; cài bằng `agy-byom update --force`, vì so sánh phiên bản bỏ qua phần đuôi `+`.
 
 ## Kết nối provider
 

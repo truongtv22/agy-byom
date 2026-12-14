@@ -94,13 +94,13 @@ Use BYOM models such as `byom/gpt-6-luna` inside `/swarm` alongside native Orche
 **Linux / macOS:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/truongtv22/agy-byom/main/get.sh | bash
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex
+irm https://raw.githubusercontent.com/truongtv22/agy-byom/main/get.ps1 | iex
 ```
 
 The installer downloads the latest [release binary](https://github.com/minhdevtry/agy-byom/releases/latest), verifies its SHA-256 checksum against `SHA256SUMS.txt` (aborts on mismatch unless `AGY_BYOM_SKIP_CHECKSUM=1`), registers the background user service (`systemd --user` on Linux, `LaunchAgent` on macOS, Startup on Windows), installs the BYOM Studio plugin, and syncs Antigravity App 2.0, IDE, and CLI — without patching `Antigravity.app`, `app.asar`, or `language_server`, so it updates cleanly as an external gateway + plugin without rebuilding the app. On Windows, `get.ps1` stops running `agy-byom` processes and stages locked binaries to `agy-byom.exe.old` before swapping so in-place upgrades succeed cleanly.
@@ -117,6 +117,24 @@ The installer downloads the latest [release binary](https://github.com/minhdevtr
   - `--json`: emit machine-readable JSON output
 - **BYOM Studio (`Advanced` → `Version & updates`):** click **Check now** or **Update now** (with an in-app confirmation dialog, plus optional **Force reinstall (`--force`)** under *Advanced & build info*). Over HTTP/Studio, updates always use the compile-time official repository (`minhdevtry/agy-byom` by default, or `UPDATE_REPO` at build time) and reject repository overrides.
 - **Settings & automatic plugin refresh:** configure `update.mode` (`notify` default, or `off`) and `update.checkIntervalHours` (default `6`, range `1–168`) in Studio or `config.json`, or set `AGY_BYOM_NO_UPDATE_CHECK=1` to disable checks globally. Release builds also automatically refresh an already-installed BYOM Studio plugin on `agy-byom serve` startup when versions differ, and `byom_status` carries the cached `update` object (`currentVersion`, `latestVersion`, `updateAvailable`, `releaseUrl`) without blocking startup. You can also re-run the `get.sh` / `get.ps1` one-liner at any time to upgrade.
+
+## Connect a provider
+
+### VS Code Antigravity extension (fork)
+
+This fork (`truongtv22/agy-byom`) can also route the `google.google-antigravity` extension in Visual Studio Code (stable and Insiders) through the gateway. It is off by default:
+
+```bash
+agy-byom install --sync --vscode        # or: agy-byom sync-antigravity --vscode
+agy-byom sync-antigravity --vscode=false  # turn it off again
+```
+
+The flag is stored in the config vault (`antigravity.vscodeExtension`), so `agy-byom update` keeps it. Quit VS Code completely (`Cmd+Q`) and reopen it: VS Code resolves the shell environment only at startup.
+
+> [!WARNING]
+> VS Code shares the resolved environment with its whole Extension Host, so other extensions can also read `CLOUD_CODE_URL`, `GOOGLE_GEMINI_BASE_URL`, `AICODE_ENDPOINT_URL`, `GEMINI_API_KEY` (`agy-byom-local`) and `SSL_CERT_FILE`. Integrated terminals are scrubbed and other VS Code forks (Cursor, Windsurf) are never matched. The `agy` CLI has no flag or setting for these values, so the environment is the only way to reach it.
+
+The fork follows upstream automatically: a daily workflow merges `minhdevtry/agy-byom` and, for each new upstream `vX.Y.Z`, publishes `vX.Y.Z+vscode.1`. A fork-only fix is released as `+vscode.2` and later; install it with `agy-byom update --force`, because version comparison ignores the `+` suffix.
 
 ## Connect a provider
 

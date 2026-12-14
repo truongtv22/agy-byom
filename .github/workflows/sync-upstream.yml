@@ -59,7 +59,10 @@ jobs:
             echo "No upstream release tag found."
             exit 0
           fi
-          if gh release list --limit 100 --json tagName -q '.[].tagName' | grep -qE "^${up//./\\.}\+vscode\."; then
+          # Fixed-string checks: tag names contain "." and "+", which are regex
+          # metacharacters. The checkout already holds the fork's own tags.
+          if [ -n "$(git tag -l "${up}+vscode.*")" ] || \
+             gh release list --limit 100 --json tagName -q '.[].tagName' | grep -qF "${up}+vscode."; then
             echo "Fork release for ${up} already exists."
             exit 0
           fi

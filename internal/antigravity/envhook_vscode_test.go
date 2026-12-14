@@ -141,6 +141,9 @@ done`
 }
 
 func TestVSCodeHookDisablingRestoresDefaultScript(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("POSIX env hook only")
+	}
 	_, cfg := isolateSyncEnv(t)
 	cfg.Server.Port = 24186
 	st, err := InstallDesktopHook(cfg)

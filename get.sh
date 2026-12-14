@@ -3,7 +3,7 @@ set -euo pipefail
 
 # agy-byom one-liner installer (Linux / macOS).
 #
-#   curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/truongtv22/agy-byom/main/get.sh | bash
 #
 # Downloads the latest release binary (no Go toolchain needed), installs the
 # background service + Antigravity integration (App 2.0, IDE, CLI), and the
@@ -11,11 +11,12 @@ set -euo pipefail
 # only when no release binary matches this platform and Go is available.
 #
 # Env overrides:
+#   AGY_BYOM_REPO            owner/repo to install from (default: truongtv22/agy-byom)
 #   AGY_BYOM_VERSION         pin a release tag (default: latest)
 #   AGY_BYOM_BIN_DIR         install dir (default: ~/.local/bin)
 #   AGY_BYOM_SKIP_CHECKSUM=1 skip SHA-256 verification (NOT recommended)
 
-REPO="minhdevtry/agy-byom"
+REPO="${AGY_BYOM_REPO:-truongtv22/agy-byom}"
 BIN_DIR="${AGY_BYOM_BIN_DIR:-${HOME}/.local/bin}"
 BIN_PATH="${BIN_DIR}/agy-byom"
 

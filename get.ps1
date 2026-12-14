@@ -1,16 +1,17 @@
 # agy-byom one-liner installer (Windows PowerShell).
 #
-#   irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex
+#   irm https://raw.githubusercontent.com/truongtv22/agy-byom/main/get.ps1 | iex
 #
 # Downloads the latest release binary (no Go needed), installs the background
 # service + Antigravity integration and the BYOM Studio plugin.
 #
 # Env overrides:
+#   $env:AGY_BYOM_REPO            owner/repo to install from (default: truongtv22/agy-byom)
 #   $env:AGY_BYOM_VERSION         pin a tag (default: latest)
 #   $env:AGY_BYOM_SKIP_CHECKSUM=1 skip SHA-256 verification (NOT recommended)
 
 $ErrorActionPreference = "Stop"
-$Repo = "minhdevtry/agy-byom"
+$Repo = if ($env:AGY_BYOM_REPO) { $env:AGY_BYOM_REPO } else { "truongtv22/agy-byom" }
 $BinDir = Join-Path $env:LOCALAPPDATA "agy-byom\bin"
 $BinPath = Join-Path $BinDir "agy-byom.exe"
 $OldBinPath = "$BinPath.old"
